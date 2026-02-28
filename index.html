@@ -1021,14 +1021,18 @@ document.getElementById('appForm').addEventListener('submit', function(e) {
   const btn = document.getElementById('submitBtn');
   btn.disabled = true;
   btn.querySelector('span').textContent = 'Sending...';
-  setTimeout(() => {
-    document.querySelector('.form-wrap form').style.display = 'none';
-    document.getElementById('stepNav').style.opacity = '0';
-    document.getElementById('stepNav').style.pointerEvents = 'none';
-    const s = document.getElementById('successScreen');
-    s.classList.add('show');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, 1400);
+  fetch('https://formspree.io/f/mojnbyqk', {
+  method: 'POST',
+  body: new FormData(document.getElementById('appForm')),
+  headers: { 'Accept': 'application/json' }
+}).then(() => {
+  document.querySelector('.form-wrap form').style.display = 'none';
+  document.getElementById('stepNav').style.opacity = '0';
+  document.getElementById('stepNav').style.pointerEvents = 'none';
+  const s = document.getElementById('successScreen');
+  s.classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 });
 </script>
 </body>
